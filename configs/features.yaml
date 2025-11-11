@@ -1,0 +1,51 @@
+defaults:
+  - _self_
+  - models: finbert
+  - models: sbert_themes
+  - models: simnet
+
+general:
+  rebalance_frequency: "1D"
+  universe:
+    min_price: 5.0
+    min_adv_usd: 5_000_000
+    max_missing_ratio: 0.05
+  zscore_clip: 5.0
+  winsorize: [0.01, 0.99]
+  neutralize: "sector"
+
+classical:
+  momentum_windows: [252, 126, 21, 5]
+  volatility_window: 60
+  beta_window: 252
+  accrual_window: 4
+  value_metrics: ["book_to_market", "earnings_yield"]
+  quality_metrics: ["roe", "roa", "accruals"]
+
+sentiment:
+  provider: ${models.finbert.provider}
+  aggregates: ${models.finbert.agg}
+  lag_days: ${models.finbert.lag_days}
+
+embeddings:
+  provider: ${models.sbert_themes.provider}
+  model_name: ${models.sbert_themes.model_name}
+  pooling: "mean"
+  reduce:
+    method: "umap"
+    params:
+      n_neighbors: 15
+      min_dist: 0.1
+      metric: "cosine"
+
+themes:
+  clustering:
+    method: "hdbscan"
+    min_cluster_size: 20
+    min_samples: 5
+  prompt:
+    system: "You are a financial analyst. Provide a concise theme label."
+    temperature: 0.1
+    max_tokens: 64
+    api_base: ${env:OPENAI_API_BASE, null}
+    api_key: ${env:OPENAI_API_KEY, null}

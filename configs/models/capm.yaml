@@ -1,0 +1,16 @@
+model:
+  name: capm
+  window: 756  # ~3 years of daily data
+  regressors: ["MKT_RF"]
+  risk_free_col: "RF"
+  freq: "M"
+  rebalance_lag_days: 1
+
+training:
+  fit_method: "ols"
+  min_obs: 252
+  annualization_factor: 252
+
+outputs:
+  store_path: data/processed/capm_betas.parquet
+  metrics: ["alpha", "beta_mkt", "r2", "tstat_alpha"]

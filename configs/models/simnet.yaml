@@ -1,0 +1,37 @@
+embedding_dim: 128
+loss: ntxent
+temperature: 0.2
+margin: 0.2
+optimizer: adamw
+lr: 3e-4
+weight_decay: 1e-4
+batch_size: 1024
+epochs: 50
+early_stop_patience: 5
+dropout: 0.1
+
+features:
+  - classical_z
+  - finbert_agg
+  - sbert_doc
+
+positives:
+  - same_industry
+  - corr_gt_0_6
+  - market_cap_bucket
+
+negatives:
+  - diff_sector
+  - corr_lt_0_1
+
+trainer:
+  precision: 16
+  gradient_clip_val: 1.0
+  accelerator: auto
+  devices: auto
+  logger: mlflow
+  log_every_n_steps: 50
+
+outputs:
+  embedding_store: data/processed/simnet_embeddings.parquet
+  checkpoint_dir: models/simnet

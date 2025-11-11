@@ -1,0 +1,19 @@
+model:
+  name: ff5
+  window: 756
+  regressors: ["MKT_RF", "SMB", "HML", "RMW", "CMA"]
+  optional: ["MOM"]
+  risk_free_col: "RF"
+  freq: "M"
+  rebalance_lag_days: 1
+
+training:
+  fit_method: "ols"
+  robust_cov: "HAC"
+  hac_lags: 6
+  min_obs: 252
+  standardize: true
+
+outputs:
+  store_path: data/processed/ff5_betas.parquet
+  metrics: ["alpha", "beta_mkt", "beta_smb", "beta_hml", "beta_rmw", "beta_cma", "beta_mom", "r2"]

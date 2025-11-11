@@ -1,0 +1,17 @@
+long_short: true
+leverage: 1.5
+weight_max: 0.05
+weight_min: -0.05
+sector_cap: 0.25
+turnover_max: 0.4
+cash_buffer: 0.01
+ex_ante_tracking_error: 0.06
+beta_target: 0.0
+exposures:
+  SMB: 0.0
+  HML: 0.0
+borrow_cost_bps: 100
+hard_to_borrow:
+  - GME
+  - AMC
+  - BBBYQ

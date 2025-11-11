@@ -1,0 +1,36 @@
+env:
+  name: "PortfolioEnv"
+  lookback_window: 60
+  transaction_cost_bps: 5.0
+  slippage_bps: 3.0
+  risk_aversion: 5.0
+  drawdown_penalty: 2.5
+  action_scale: 0.1
+  target_vol: 0.1
+  max_leverage: 1.5
+  reward: "risk_adjusted_return"
+
+agent:
+  algo: "PPO"
+  policy: "MlpPolicy"
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01
+  vf_coef: 0.5
+  learning_rate: 3e-4
+  batch_size: 2048
+  n_steps: 4096
+  n_epochs: 10
+  max_grad_norm: 0.5
+  tensorboard_log: "mlruns/ppo"
+
+training:
+  timesteps: 500_000
+  eval_freq: 10_000
+  eval_episodes: 5
+  seed: 42
+
+outputs:
+  checkpoint_dir: models/rl_ppo
+  diagnostics_dir: reports/rl_ppo

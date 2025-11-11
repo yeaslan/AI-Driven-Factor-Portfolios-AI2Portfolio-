@@ -1,0 +1,11 @@
+provider: sentence-transformers
+model_name: sentence-transformers/all-MiniLM-L6-v2
+batch_size: 64
+max_length: 512
+normalize_embeddings: true
+theme_catalog_path: data/processed/themes.parquet
+prompt_labeling:
+  enabled: true
+  engine: ${env:OPENAI_MODEL, "gpt-4o-mini"}
+  temperature: 0.1
+  max_tokens: 64

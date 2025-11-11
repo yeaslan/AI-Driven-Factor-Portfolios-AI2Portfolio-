@@ -1,0 +1,12 @@
+provider: ProsusAI/finbert
+agg:
+  - mean_pos
+  - mean_neg
+  - delta_pos
+  - vol_pos
+lag_days: 1
+batch_size: 16
+max_length: 256
+cache_dir: ${env:TRANSFORMERS_CACHE, "models/.cache"}
+device: ${env:FINBERT_DEVICE, "cpu"}
+chunk_size: 512

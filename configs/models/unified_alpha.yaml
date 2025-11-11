@@ -1,0 +1,55 @@
+defaults:
+  - _self_
+  - /features@features: features
+  - /models@base_factor: ff5
+  - /models@sentiment: finbert
+  - /models@themes: sbert_themes
+  - /models@simnet: simnet
+
+general:
+  target_horizon: 1  # trading days
+  label: "excess_return_fwd_1d"
+  universe: "top_adv_500"
+  train_start: "2010-01-01"
+  validation_start: "2018-01-01"
+  test_start: "2022-01-01"
+  retrain_frequency_days: 21
+  seed: 42
+
+model:
+  type: lightgbm
+  params:
+    objective: "regression"
+    metric: ["rmse"]
+    num_leaves: 63
+    max_depth: 8
+    learning_rate: 0.05
+    n_estimators: 1000
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_samples: 32
+    reg_alpha: 0.1
+    reg_lambda: 0.3
+
+featureset:
+  classical:
+    include: ["momentum_252", "value_bm", "quality_roe", "volatility_idio"]
+  sentiment:
+    include: ["finbert_mean_pos", "finbert_delta_pos", "finbert_vol_pos"]
+  embeddings:
+    include: ["theme_clean_energy", "theme_ai_innovation", "embedding_pc1", "embedding_pc2"]
+  simnet:
+    include: ["sim_density", "sim_entropy", "sim_peer_return_spread"]
+
+training:
+  lookback_days: 756
+  min_obs: 252
+  walkforward_step_days: 21
+  scoring_metric: "ic"
+  early_stop_rounds: 50
+  calibration: "platt"
+
+outputs:
+  model_dir: models/unified_alpha
+  predictions_path: data/processed/unified_alpha_predictions.parquet
+  feature_importance_path: data/processed/unified_alpha_feature_importance.parquet
