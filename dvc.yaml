@@ -1,0 +1,27 @@
+ stages:
+   raw_data:
+     cmd: python -m src.data.ingest_prices ${params}
+     deps:
+       - src/data/ingest_prices.py
+       - configs/data.yaml
+     outs:
+       - data/raw/prices.dvc
+   feature_fabric:
+     cmd: python -m src.data.make_dataset --config-name features
+     deps:
+       - src/data/make_dataset.py
+       - src/features/classical.py
+       - src/features/finbert.py
+       - src/features/llm_embeddings.py
+       - src/features/themes.py
+       - configs/features.yaml
+     outs:
+       - data/processed/features.parquet
+   train_unified_alpha:
+     cmd: python -m src.models.train --config-name unified_alpha
+     deps:
+       - src/models/train.py
+       - src/models/ff5.py
+       - src/models/simnet.py
+       - configs/models
+*** End Patch
